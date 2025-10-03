@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halloween - Terror Cinematográfico</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.15s ease;
+        }
+
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 140, 0, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(255, 69, 0, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+            animation: fogMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fogMove {
+            0%, 100% { 
+                transform: translateX(0) scale(1);
+                opacity: 0.3;
+            }
+            25% { 
+                transform: translateX(20px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translateX(-10px) scale(0.9);
+                opacity: 0.4;
+            }
+            75% { 
+                transform: translateX(15px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Nosifer', cursive;
+            font-size: 4rem;
+            color: #FF8C00;
+            text-shadow: 
+                0 0 10px #FF8C00,
+                0 0 20px #FF8C00,
+                0 0 30px #FF8C00,
+                0 0 40px #FF4500,
+                2px 2px 0px #8B0000;
+            margin-bottom: 10px;
+            animation: halloweenGlow 3s ease-in-out infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes halloweenGlow {
+            from {
+                text-shadow: 
+                    0 0 10px #FF8C00,
+                    0 0 20px #FF8C00,
+                    0 0 30px #FF8C00,
+                    0 0 40px #FF4500,
+                    2px 2px 0px #8B0000;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #FF8C00,
+                    0 0 30px #FF8C00,
+                    0 0 40px #FF8C00,
+                    0 0 50px #FF4500,
+                    0 0 60px #8B0000,
+                    4px 4px 0px #654321;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #FFA500;
+            font-style: italic;
+        }
+
+        .movie-poster {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .haddonfield-scene {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            min-height: 120px;
+            position: relative;
+        }
+
+        .myers-icon {
+            font-size: 7rem;
+            animation: myersStalk 10s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(0, 0, 0, 0.8));
+        }
+
+        .knife-icon {
+            font-size: 4rem;
+            animation: knifeGlint 4s ease-in-out infinite;
+            color: #C0C0C0;
+        }
+
+        .pumpkin-icon {
+            font-size: 5rem;
+            animation: pumpkinFlicker 6s ease-in-out infinite;
+            color: #FF8C00;
+        }
+
+        .knife-icon:nth-child(1) {
+            animation-delay: 0s;
+            transform: rotate(-15deg);
+        }
+
+        .knife-icon:nth-child(4) {
+            animation-delay: 2s;
+            transform: rotate(15deg);
+        }
+
+        @keyframes myersStalk {
+            0%, 90%, 100% { 
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            5% { 
+                transform: scale(1.05);
+                opacity: 1;
+            }
+            15% { 
+                transform: scale(1.02);
+                opacity: 0.95;
+            }
+            30% { 
+                transform: scale(1.08);
+                opacity: 1;
+                filter: drop-shadow(0 0 35px rgba(0, 0, 0, 1));
+            }
+        }
+
+        @keyframes knifeGlint {
+            0%, 80%, 100% {
+                color: #C0C0C0;
+                filter: none;
+            }
+            10%, 20% {
+                color: #FFFFFF;
+                filter: drop-shadow(0 0 15px #FFFFFF);
+            }
+        }
+
+        @keyframes pumpkinFlicker {
+            0%, 100% {
+                color: #FF8C00;
+                filter: drop-shadow(0 0 15px #FF8C00);
+            }
+            50% {
+                color: #FF4500;
+                filter: drop-shadow(0 0 25px #FF4500);
+            }
+        }
+
+        .warning-text {
+            font-family: 'Creepster', cursive;
+            font-size: 1.2rem;
+            color: #FF8C00;
+            margin-top: 15px;
+            animation: shapeWarning 5s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes shapeWarning {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+                color: #8B0000;
+                text-shadow: 0 0 15px #8B0000;
+            }
+        }
+
+        @keyframes shapePulse {
+            0%, 100% {
+                border-color: #FF8C00;
+                box-shadow: 0 0 15px rgba(255, 140, 0, 0.4);
+            }
+            50% {
+                border-color: #8B0000;
+                box-shadow: 0 0 30px rgba(139, 0, 0, 0.6);
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #444;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #FF8C00;
+            box-shadow: 
+                0 10px 30px rgba(255, 140, 0, 0.3),
+                0 0 20px rgba(255, 140, 0, 0.2);
+        }
+
+        .info-card h3 {
+            color: #FF8C00;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            color: #ccc;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .synopsis {
+            background: rgba(255, 140, 0, 0.1);
+            border: 2px solid #FF8C00;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .synopsis h3 {
+            color: #FF8C00;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .synopsis p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .carpenter-note {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px solid #DAA520;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .carpenter-note h4 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .carpenter-note p {
+            color: #ccc;
+        }
+
+        .slasher-note {
+            background: rgba(139, 0, 0, 0.2);
+            border: 2px solid #8B0000;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .slasher-note h4 {
+            color: #CD5C5C;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .slasher-note p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .curiosities {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px dashed #666;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .curiosities h4 {
+            color: #FF8C00;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer {
+            text-align: center;
+            color: #adacac;
+            font-size: 0.95rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: #FF8C00;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+
+            .haddonfield-scene {
+                flex-wrap: wrap;
+                gap: 15px;
+                min-height: auto;
+            }
+
+            .myers-icon {
+                font-size: 5.5rem;
+            }
+
+            .knife-icon {
+                font-size: 3rem;
+            }
+
+            .pumpkin-icon {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fog"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">HALLOWEEN</h1>
+            <p class="subtitle">La Noche de Halloween (1978)</p>
+        </header>
+
+        <div class="movie-poster">
+            <div class="haddonfield-scene">
+                <span class="knife-icon">🔪</span>
+                <span class="pumpkin-icon">🎃</span>
+                <span class="myers-icon">👤</span>
+                <span class="knife-icon">🔪</span>
+            </div>
+            <div class="warning-text">"The night he came home"</div>
+        </div>
+
+        <div class="synopsis">
+            <h3>🎬 Sinopsis</h3>
+            <p>
+                En 1963, el pequeño Michael Myers asesina brutalmente a su hermana mayor en Halloween. Después de 15 años en un hospital psiquiátrico, Michael escapa la noche antes de Halloween de 1978 y regresa a su pueblo natal de Haddonfield, Illinois. Allí comienza a acechar a Laurie Strode, una estudiante de preparatoria, y a sus amigas. El Dr. Sam Loomis, el psiquiatra de Michael, se da cuenta del escape y lo persigue, sabiendo que Michael representa el mal puro y que no se detendrá hasta completar su misión asesina.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📽️ Información Técnica</h3>
+                <p><strong>Director:</strong> John Carpenter</p>
+                <p><strong>Año:</strong> 1978</p>
+                <p><strong>Duración:</strong> 91 minutos</p>
+                <p><strong>Género:</strong> Terror slasher</p>
+                <p><strong>Clasificación:</strong> R</p>
+                <div class="rating">
+                    <strong>Calificación:</strong>
+                    <span class="stars">★★★★☆</span>
+                    <span>7.7/10 IMDb</span>
+                </div>
+                <div class="carpenter-note">
+                    <h4>🎬 Obra Maestra de John Carpenter</h4>
+                    <p>Carpenter también compuso la icónica banda sonora, creando el tema musical más reconocible del terror</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>🎭 Reparto Principal</h3>
+                <ul>
+                    <li><strong>Jamie Lee Curtis</strong> - Laurie Strode</li>
+                    <li><strong>Donald Pleasence</strong> - Dr. Sam Loomis</li>
+                    <li><strong>Tony Moran</strong> - Michael Myers (adulto)</li>
+                    <li><strong>Nick Castle</strong> - Michael Myers "The Shape"</li>
+                    <li><strong>P.J. Soles</strong> - Lynda van der Klok</li>
+                    <li><strong>Nancy Kyes</strong> - Annie Brackett</li>
+                </ul>
+                <div class="slasher-note">
+                    <h4>👑 Debut de Jamie Lee Curtis</h4>
+                    <p>Esta fue la primera película de Jamie Lee Curtis, convirtiéndola en la "Final Girl" más icónica del cine</p>
+                </div>
+            </div>
+
+            <div class="info-card full-width">
+                <h3>🔍 El Nacimiento del Slasher Moderno</h3>
+                <p>
+                    "Halloween" estableció muchas de las reglas no escritas del género slasher que influenciarían décadas de películas de terror. John Carpenter creó la fórmula perfecta: un asesino aparentemente indestructible, una "final girl" virginal y resourceful, y una estructura narrativa que construye tensión gradualmente hasta el clímax explosivo. La película demostró que el terror efectivo no requiere gore excesivo sino atmósfera y suspense magistralmente construidos.
+                </p>
+                <p>
+                    <strong>Legado cultural:</strong> Michael Myers se unió a Freddy Krueger y Jason Voorhees como parte de la "santísima trinidad" del slasher. La franquicia incluye 13 películas, convirtiéndose en una de las más longevas del terror cinematográfico.
+                </p>
+            </div>
+        </div>
+
+        <div class="curiosities">
+            <h4>🎃 Datos Curiosos</h4>
+            <p>
+                • La máscara de Michael Myers es en realidad una máscara de William Shatner (Captain Kirk) pintada de blanco<br>
+                • La película fue filmada con un presupuesto de solo $300,000 en 20 días<br>
+                • John Carpenter compuso la banda sonora en solo 3 días usando un piano Casio<br>
+                • El "steadicam" utilizado era en realidad una cámara handheld con estabilizador casero<br>
+                • Jamie Lee Curtis ganó solo $8,000 por su actuación debut<br>
+                • La película se filmó en primavera, por lo que las hojas otoñales tuvieron que ser artificiales<br>
+                • Recaudó más de $70 millones mundialmente, convirtiéndose en una de las películas independientes más exitosas<br>
+                • Fue seleccionada para preservación en el National Film Registry por su importancia cultural
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p>🎃 Halloween <script>document.write(new Date().getFullYear())</script>. Biblioteca y área académica. 🎃</p>
+            <p>Recuerda revisar detrás de ti... Michael Myers podría estar ahí 🔪👤</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.title').addEventListener('click', () => {
+                const title = document.querySelector('.title');
+                title.style.animation = 'none';
+                setTimeout(() => {
+                    title.style.animation = 'halloweenGlow 3s ease-in-out infinite alternate';
+                }, 100);
+            });
+
+            document.querySelectorAll('.info-card').forEach(card => {
+                card.addEventListener('touchstart', () => {
+                    card.style.transform = 'translateY(-3px) scale(1.01)';
+                    card.style.borderColor = '#FF8C00';
+                });
+                
+                card.addEventListener('touchend', () => {
+                    setTimeout(() => {
+                        card.style.transform = 'translateY(0) scale(1)';
+                        card.style.borderColor = '#444';
+                    }, 150);
+                });
+            });
+
+            const myersIcon = document.querySelector('.myers-icon');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    myersIcon.style.transform = 'scale(1.3)';
+                    myersIcon.style.filter = 'drop-shadow(0 0 40px rgba(0, 0, 0, 1))';
+                    setTimeout(() => {
+                        myersIcon.style.transform = 'scale(1)';
+                        myersIcon.style.filter = 'drop-shadow(0 0 25px rgba(0, 0, 0, 0.8))';
+                    }, 800);
+                }
+            }, 5000);
+
+            const knives = document.querySelectorAll('.knife-icon');
+            knives.forEach((knife, index) => {
+                setInterval(() => {
+                    if (Math.random() > 0.85) {
+                        knife.style.color = '#FFFFFF';
+                        knife.style.filter = 'drop-shadow(0 0 20px #FFFFFF)';
+                        knife.style.transform = `rotate(${index === 0 ? '-30deg' : '30deg'}) scale(1.2)`;
+                        setTimeout(() => {
+                            knife.style.color = '#C0C0C0';
+                            knife.style.filter = 'none';
+                            knife.style.transform = `rotate(${index === 0 ? '-15deg' : '15deg'}) scale(1)`;
+                        }, 400);
+                    }
+                }, 3000 + (index * 1500));
+            });
+
+            const pumpkinIcon = document.querySelector('.pumpkin-icon');
+            setInterval(() => {
+                if (Math.random() > 0.88) {
+                    pumpkinIcon.style.color = '#8B0000';
+                    pumpkinIcon.style.filter = 'drop-shadow(0 0 30px #8B0000)';
+                    setTimeout(() => {
+                        pumpkinIcon.style.color = '#FF8C00';
+                        pumpkinIcon.style.filter = 'drop-shadow(0 0 15px #FF8C00)';
+                    }, 600);
+                }
+            }, 4000);
+            setInterval(() => {
+                if (Math.random() > 0.92) {
+                    const body = document.body;
+                    body.style.background = 'linear-gradient(135deg, #1a0500 0%, #2a0800 50%, #0a0200 100%)';
+                    setTimeout(() => {
+                        body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%)';
+                    }, 1000);
+                }
+            }, 8000);
+
+            const warningText = document.querySelector('.warning-text');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    warningText.style.fontSize = '1.4rem';
+                    warningText.style.color = '#8B0000';
+                    warningText.style.textShadow = '0 0 20px #8B0000';
+                    setTimeout(() => {
+                        warningText.style.fontSize = '1.2rem';
+                        warningText.style.color = '#FF8C00';
+                        warningText.style.textShadow = 'none';
+                    }, 700);
+                }
+            }, 6000);
+
+            // Efecto especial cuando el mouse pasa sobre Michael Myers
+            myersIcon.addEventListener('mouseenter', () => {
+                knives.forEach((knife, index) => {
+                    knife.style.transform = `rotate(${index === 0 ? '-45deg' : '45deg'}) scale(1.3)`;
+                    knife.style.color = '#8B0000';
+                });
+                pumpkinIcon.style.color = '#8B0000';
+                pumpkinIcon.style.filter = 'drop-shadow(0 0 25px #8B0000)';
+                document.body.style.background = 'linear-gradient(135deg, #1a0000 0%, #2a0500 50%, #0a0000 100%)';
+            });
+
+            myersIcon.addEventListener('mouseleave', () => {
+                knives.forEach((knife, index) => {
+                    knife.style.transform = `rotate(${index === 0 ? '-15deg' : '15deg'}) scale(1)`;
+                    knife.style.color = '#C0C0C0';
+                });
+                pumpkinIcon.style.color = '#FF8C00';
+                pumpkinIcon.style.filter = 'drop-shadow(0 0 15px #FF8C00)';
+                document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%)';
+            });
+
+            const shapeBox = document.querySelector('.shape-box');
+            setInterval(() => {
+                if (Math.random() > 0.93) {
+                    shapeBox.style.borderColor = '#8B0000';
+                    shapeBox.style.boxShadow = '0 0 40px rgba(139, 0, 0, 0.8)';
+                    shapeBox.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        shapeBox.style.borderColor = '#FF8C00';
+                        shapeBox.style.boxShadow = '0 0 15px rgba(255, 140, 0, 0.4)';
+                        shapeBox.style.transform = 'scale(1)';
+                    }, 1200);
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
